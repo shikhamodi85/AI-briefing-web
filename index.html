@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>AI Briefing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AI</div>
+          <div class="brand-text">
+            <div class="brand-title">AI Briefing</div>
+            <div class="brand-subtitle" id="subtitle">Daily intelligence snapshot</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="segmented" role="tablist" aria-label="Persona">
+            <button class="segmented-btn is-active" id="persona-delivery" role="tab" aria-selected="true">
+              Delivery Director
+            </button>
+            <button class="segmented-btn" id="persona-marketing" role="tab" aria-selected="false">
+              B2B Marketing
+            </button>
+          </div>
+
+          <div class="search">
+            <input id="search" type="search" placeholder="Search briefings" autocomplete="off" />
+          </div>
+
+          <button class="icon-btn" id="refresh" title="Reload data">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="sidebar" aria-label="Filters">
+          <div class="panel">
+            <div class="panel-title">Focus</div>
+            <div class="chips" id="category-chips"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">View</div>
+            <label class="toggle">
+              <input type="checkbox" id="only-bookmarked" />
+              <span>Bookmarked only</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="only-rated" />
+              <span>Rated only</span>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" id="hide-read" />
+              <span>Hide read</span>
+            </label>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Sort</div>
+            <div class="select">
+              <select id="sort">
+                <option value="recent">Most recent</option>
+                <option value="score">Highest score</option>
+                <option value="rated">Your rating</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="panel panel-muted">
+            <div class="panel-title">Data</div>
+            <div class="meta" id="data-meta">Loading...</div>
+          </div>
+        </section>
+
+        <section class="content" aria-label="Briefings">
+          <div class="feed-head">
+            <div class="feed-title" id="feed-title">Latest</div>
+            <div class="feed-count" id="feed-count"></div>
+          </div>
+          <div class="feed" id="feed"></div>
+        </section>
+
+        <aside class="drawer" id="drawer" aria-label="Detail" aria-hidden="true">
+          <div class="drawer-head">
+            <button class="icon-btn" id="drawer-close" title="Close">
+              <span aria-hidden="true">×</span>
+            </button>
+            <div class="drawer-actions">
+              <button class="btn" id="drawer-open" title="Open original">Open source</button>
+              <button class="btn btn-ghost" id="drawer-mark-read" title="Mark read">Mark read</button>
+            </div>
+          </div>
+          <div class="drawer-body" id="drawer-body"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
